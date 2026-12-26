@@ -1,0 +1,9 @@
+from sqlalchemy import Column, Integer, ForeignKey, Date, Numeric, String
+from db.base import base
+
+class Category(base):
+    __tablename__ = "categories"
+
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    name = Column(String, nullable=False)
