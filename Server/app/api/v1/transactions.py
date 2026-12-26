@@ -1,0 +1,63 @@
+from fastapi import APIRouter,Depends,HTTPException
+from schemas import Transaction
+from models import Transaction as TransactionModel
+from sqlalchemy.orm import Session
+from api import get_db, get_current_user
+from schemas import User
+
+transaction_router  = APIRouter()
+
+@transaction_router.post("/create")
+def create_trasaction(transaction:Transaction,db:Session = Depends(get_db),user: User = Depends(get_current_user)):
+    transaction.user_id = user.id
+    try:
+        db.add(TransactionModel(**transaction.model_dump()))
+        db.commit() 
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500,detail={str(e)})
+
+    return {"message":"Transaction created successfully"}
+
+@transaction_router.get("/list")
+def get_transactions(db:Session = Depends(get_db),user: User = Depends(get_current_user)):
+    transactions = db.query(TransactionModel).filter(TransactionModel.user_id == user.id).all()
+    return transactions
+
+@transaction_router.get("/{id}")
+def get_transaction(id: int, db:Session = Depends(get_db),user: User = Depends(get_current_user)):
+    transaction = db.query(TransactionModel).filter(TransactionModel.id == id, TransactionModel.user_id == user.id).first()
+    if not transaction:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    return transaction
+
+@transaction_router.patch("/{id}")
+def update_transaction(id: int, transaction_data: Transaction, db:Session = Depends(get_db),user: User = Depends(get_current_user)):
+    transaction = db.query(TransactionModel).filter(TransactionModel.id == id, TransactionModel.user_id == user.id).first()
+    if not transaction:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    try:
+        transaction.category_id = transaction_data.category_id
+        transaction.amount = transaction_data.amount
+        transaction.date = transaction_data.date 
+        transaction.description = transaction_data.description
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail={str(e)})
+    db.commit()
+    return transaction
+
+@transaction_router.delete("/{id}")
+def delete_transaction(id: int, db:Session = Depends(get_db),user: User = Depends(get_current_user)):
+    transaction = db.query(TransactionModel).filter(TransactionModel.id == id, TransactionModel.user_id == user.id).first()
+    if not transaction:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+    try:
+        db.delete(transaction)
+        db.commit()
+    except Exception as e:
+        db.rollback()
+        raise HTTPException(status_code=500, detail={str(e)})
+    return {"message":"Transaction deleted successfully"}
+

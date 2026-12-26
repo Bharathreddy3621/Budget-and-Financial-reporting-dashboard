@@ -16,7 +16,7 @@ class MonthlyReportResponse(BaseModel):
     end_month: str | None = None
 
 
-class BudgetVsActualItem(BaseModel):
+class BudgetVsActual(BaseModel):
     category_id: int
     category_name: str
     planned_amount: Decimal
@@ -31,5 +31,5 @@ class BudgetVsActualResponse(BaseModel):
     total_planned: Decimal
     total_actual: Decimal
     total_remaining: Decimal
-    categories: list[BudgetVsActualItem]
+    categories: list[BudgetVsActual]
 
