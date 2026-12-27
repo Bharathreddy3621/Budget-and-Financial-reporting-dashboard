@@ -16,7 +16,7 @@ auth_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
 def get_db():
-    db = session_manager.SessionLocal()
+    db = session_manager()
     try:
         yield db
     finally:
@@ -26,15 +26,18 @@ def get_db():
 def get_current_user(token:str = Depends(auth_scheme),db:Session=Depends(get_db)):
     try:
         payload = jwt.decode(token, jwt_secret_key, algorithms=["HS256"])
-        user_id = payload.get("user_id")
-        if user_id is None:
-            raise HTTPException(status_code=401, detail="Invalid token")
-        
-        user = db.query(UserModel).filter(UserModel.id == user_id).first()
-        if user is None:
-            raise HTTPException(status_code=401, detail="un authenticated user")
-         
-        return user
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid token")
     except Exception as e:
-        raise HTTPException(status_code=401, detail={str(e)})
+        raise HTTPException(status_code= 401, detail = str(e))
+    
+    user_id = payload.get("user_id")
+    if user_id is None:
+        raise HTTPException(status_code=401, detail="Invalid user")
+
+    user = db.query(UserModel).filter(UserModel.id == user_id).first()
+    if user is None:
+        raise HTTPException(status_code=401, detail="user not found")
+
+    return user
 
