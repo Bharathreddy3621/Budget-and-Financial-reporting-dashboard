@@ -18,4 +18,13 @@ class BudgetVsActual(BaseModel):
     actual_amount: Decimal
     remaining: Decimal
     percentage_used: float
-    over_budget: bool       
+    over_budget: bool
+
+
+class BudgetVsActualResponse(BaseModel):
+    year: int
+    month: int
+    total_planned: Decimal
+    total_actual: Decimal
+    total_remaining: Decimal
+    categories: list[BudgetVsActual]
