@@ -2,7 +2,7 @@ from decimal import Decimal
 from pydantic import BaseModel, Field
 
 class Budget(BaseModel):
-    id: int
+    id: int | None = None
     user_id: int
     category_id: int
     year: int = Field(gt=0)

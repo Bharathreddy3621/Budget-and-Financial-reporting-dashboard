@@ -1,6 +1,6 @@
 from pydantic import BaseModel, Field
 
 class Category(BaseModel):
-    id: int
+    id: int | None = None
     user_id: int
     name: str

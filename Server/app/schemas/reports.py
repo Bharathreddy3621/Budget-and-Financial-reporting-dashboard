@@ -10,11 +10,6 @@ class MonthlyReportItem(BaseModel):
     remaining: Decimal
     transaction_count: int
 
-class MonthlyReportResponse(BaseModel):
-    items: list[MonthlyReportItem]
-    start_month: str | None = None 
-    end_month: str | None = None
-
 
 class BudgetVsActual(BaseModel):
     category_id: int
@@ -24,12 +19,3 @@ class BudgetVsActual(BaseModel):
     remaining: Decimal
     percentage_used: float
     over_budget: bool       
-
-class BudgetVsActualResponse(BaseModel):
-    year: int
-    month: int
-    total_planned: Decimal
-    total_actual: Decimal
-    total_remaining: Decimal
-    categories: list[BudgetVsActual]
-
