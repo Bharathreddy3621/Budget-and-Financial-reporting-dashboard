@@ -8,10 +8,11 @@ from schemas import User
 category_router  = APIRouter()
 
 @category_router.post("/create")
-def create_category(category:Category,db:Session = Depends(get_db),user: User = Depends(get_current_user)):
-    category.user_id = user.id
+def create_category(category: Category, db: Session = Depends(get_db), current_user: User = Depends(get_current_user)):
+    category.user_id = current_user.id
+
     try:
-        db.add(BudgetModel(**category.model_dump()))
+        db.add(BudgetModel(**category.model_dump(exclude={"id"})))
         db.commit() 
     except Exception as e:
         db.rollback()

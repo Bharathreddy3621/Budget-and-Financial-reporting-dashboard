@@ -5,7 +5,8 @@ from sqlalchemy.orm import Session
 from api import get_db, get_current_user
 from schemas import User
 from schemas import BudgetVsActualResponse as Report
-from services import budget_vs_actual
+from schemas import MonthlyReportItem as MonthlyReport
+from services import budget_vs_actual, get_monthly_report as get_monthly_report_service
 
 report_router = APIRouter()
 
@@ -17,4 +18,11 @@ def get_budget_vs_actual(year: int, month: int, db: Session = Depends(get_db), u
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
+@report_router.get("/monthly_report")
+def monthly_report(year: int, month: int, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    try:
+        report_data = get_monthly_report_service(db, user.id, year, month)
+        return MonthlyReport(**report_data)
+    except Exception as e:
+        raise HTTPException(status_code=500 , detail=str(e))
 
