@@ -11,6 +11,10 @@ export default defineConfig({
   server: {
     proxy: {
       '/auth': 'http://localhost:8000',
+      '/budgets': 'http://localhost:8000',
+      '/categories': 'http://localhost:8000',
+      '/transactions': 'http://localhost:8000',
+      '/reports': 'http://localhost:8000',
     },
   },
 })

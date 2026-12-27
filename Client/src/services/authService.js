@@ -18,12 +18,11 @@ export async function login(email, password) {
   return readResponse(response)
 }
 
-export async function register({ id, name, email, password }) {
+export async function register({ name, email, password }) {
   const response = await fetch(`${API_ROOT}/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      id,
       name,
       email,
       password_hash: password,

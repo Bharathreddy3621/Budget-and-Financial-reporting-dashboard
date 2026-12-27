@@ -17,7 +17,7 @@ function LoginPage({ onNavigate }) {
     try {
       const data = await login(email, password)
       localStorage.setItem('authToken', data.token)
-      setStatus({ type: 'success', text: data.message })
+      onNavigate('dashboard')
     } catch (error) {
       setStatus({ type: 'error', text: error.message })
     } finally {
