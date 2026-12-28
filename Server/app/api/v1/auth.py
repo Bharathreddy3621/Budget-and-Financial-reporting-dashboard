@@ -24,7 +24,7 @@ def register_user(user:User,db:Session = Depends(get_db)):
         raise HTTPException(status_code=400,detail="User already exists")
     
     try:
-        user.password_hash = bcrypt.hashpw(user.password_hash.encode("utf-8"),bcrypt.gensalt(rounds=12),).decode("utf-8")
+        user.password_hash = bcrypt.hashpw(user.password_hash.encode("utf-8"),bcrypt.gensalt(rounds=12)).decode("utf-8")
         db.add(UserModel(**user.model_dump()))
         db.commit()
     except Exception as e:
@@ -41,7 +41,7 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(),db: Session = Depends
     if not existing_user:
         raise HTTPException(status_code=400,detail="User does not exist")
 
-    check = bcrypt.checkpw(form_data.password.encode("utf-8"),existing_user.password_hash.encode("utf-8"),)
+    check = bcrypt.checkpw(form_data.password.encode("utf-8"),existing_user.password_hash.encode("utf-8"))
 
     if not check:
         raise HTTPException(status_code=400,detail="Incorrect password")
