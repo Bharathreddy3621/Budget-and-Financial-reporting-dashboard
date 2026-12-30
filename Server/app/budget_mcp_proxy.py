@@ -1,8 +1,11 @@
+import os
 from typing import Any
 import httpx
 from fastmcp import Context, FastMCP
 
-FASTAPI_BASE_URL = "http://127.0.0.1:8001"
+FASTAPI_BASE_URL = os.getenv("FASTAPI_BASE_URL", "http://127.0.0.1:8001")
+MCP_HOST = os.getenv("MCP_HOST", "127.0.0.1")
+MCP_PORT = int(os.getenv("MCP_PORT", "8000"))
 
 mcp = FastMCP("budget API proxy")
 
@@ -78,6 +81,6 @@ async def logout(ctx: Context) -> dict[str, str]:
 if __name__ == "__main__":
     mcp.run(
         transport="http",
-        host="127.0.0.1",
-        port=8000,
+        host=MCP_HOST,
+        port=MCP_PORT,
     )
