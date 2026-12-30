@@ -1,12 +1,12 @@
 from fastapi import APIRouter,Depends,HTTPException
-from schemas import Category
-from models import Category as BudgetModel
+from app.schemas import Category
+from app.models import Category as BudgetModel
 from sqlalchemy.orm import Session
-from api import get_db, get_current_user
-from schemas import User
-from schemas import BudgetVsActualResponse as Report
-from schemas import MonthlyReportItem as MonthlyReport
-from services import budget_vs_actual, get_monthly_report as get_monthly_report_service
+from app.api import get_db, get_current_user
+from app.schemas import User
+from app.schemas import BudgetVsActualResponse as Report
+from app.schemas import MonthlyReportItem as MonthlyReport
+from app.services import budget_vs_actual, get_monthly_report as get_monthly_report_service
 
 report_router = APIRouter()
 

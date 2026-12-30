@@ -16,7 +16,7 @@ function RegisterPage({ onNavigate }) {
     setStatus(null)
 
     try {
-      const data = await register({ name, email, password })
+      const data = await register( name, email, password )
       setStatus({ type: 'success', text: data.message })
     } catch (error) {
       setStatus({ type: 'error', text: error.message })

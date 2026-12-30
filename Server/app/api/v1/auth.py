@@ -1,9 +1,9 @@
 from fastapi import APIRouter,Depends,HTTPException
-from schemas import User
-from models import User as UserModel
+from app.schemas import User
+from app.models import User as UserModel
 from sqlalchemy.orm import Session
 import bcrypt
-from api import get_db
+from app.api import get_db
 from fastapi.security import OAuth2PasswordRequestForm
 import jwt
 from dotenv import load_dotenv

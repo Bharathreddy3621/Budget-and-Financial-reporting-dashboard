@@ -1,5 +1,5 @@
 from sqlalchemy import Column, Integer, ForeignKey, Date, Numeric, String
-from db.base import base
+from app.db.base import base
 
 class Budget(base):
     __tablename__ = "budgets"

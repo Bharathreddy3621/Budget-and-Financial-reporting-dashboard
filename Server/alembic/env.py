@@ -1,15 +1,34 @@
 from logging.config import fileConfig
-from Server.app.db import base
+from pathlib import Path
+import os
+import sys
+
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
-from Server.app.models import budget,category,user,transaction
 from alembic import context
 from dotenv import load_dotenv
-import os 
 
-load_dotenv()
+SERVER_DIR = Path(__file__).resolve().parents[1]
+REPO_DIR = SERVER_DIR.parent
+APP_DIR = SERVER_DIR / "app"
+sys.path.insert(0, str(APP_DIR))
+
+from app.db.base import base
+import app.models.budget
+import app.models.category
+import app.models.user
+import app.models.transaction
+
+load_dotenv(REPO_DIR / ".env.local", override=True)
+load_dotenv(SERVER_DIR / ".env", override=False)
 
 data_url = os.getenv("DATABASE_URL")
+if data_url and data_url.startswith("postgresql://"):
+    data_url = data_url.replace("postgresql://", "postgresql+psycopg://", 1)
+
+if not data_url:
+    raise RuntimeError("DATABASE_URL is not set")
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config

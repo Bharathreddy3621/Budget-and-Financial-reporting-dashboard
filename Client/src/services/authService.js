@@ -1,5 +1,3 @@
-const API_ROOT = '/auth'
-
 async function readResponse(response) {
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
@@ -10,7 +8,7 @@ async function readResponse(response) {
 
 export async function login(email, password) {
   const body = new URLSearchParams({ username: email, password })
-  const response = await fetch(`${API_ROOT}/login`, {
+  const response = await fetch('/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body,
@@ -18,8 +16,8 @@ export async function login(email, password) {
   return readResponse(response)
 }
 
-export async function register({ name, email, password }) {
-  const response = await fetch(`${API_ROOT}/register`, {
+export async function register( name, email, password ) {
+  const response = await fetch('/auth/register', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

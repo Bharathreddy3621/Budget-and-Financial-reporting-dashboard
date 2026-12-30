@@ -1,11 +1,11 @@
-from db import session_manager
+from app.db import session_manager
 from fastapi import Depends ,HTTPException
 from sqlalchemy.orm import Session
 from fastapi.security import OAuth2PasswordBearer
 import jwt
 from dotenv import load_dotenv
 import os
-from models import User as UserModel
+from app.models import User as UserModel
 
 load_dotenv()
 

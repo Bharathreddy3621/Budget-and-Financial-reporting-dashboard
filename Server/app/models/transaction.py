@@ -1,6 +1,6 @@
 from sqlalchemy import Column, Integer, ForeignKey, Numeric, Date, String
 
-from db.base import base
+from app.db.base import base
 
 class Transaction(base):
     __tablename__ = "transactions"

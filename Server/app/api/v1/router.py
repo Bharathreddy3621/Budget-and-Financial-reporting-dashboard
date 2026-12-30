@@ -1,10 +1,10 @@
 from fastapi import APIRouter, Depends
-from api.v1 import auth_router
-from api.v1 import budget_router
-from api.v1 import category_router
-from api.v1 import report_router
-from api.v1 import transaction_router
-from api import get_current_user
+from app.api.v1 import auth_router
+from app.api.v1 import budget_router
+from app.api.v1 import category_router
+from app.api.v1 import report_router
+from app.api.v1 import transaction_router
+from app.api import get_current_user
 
 public_router = APIRouter()
 public_router.include_router(auth_router,prefix="/auth",tags=["auth"])
